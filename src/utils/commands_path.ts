@@ -8,7 +8,8 @@ const __dirname = path.dirname(__filename);
 export async function getCommands() {
     const commands: Array<{ [key: string]: any }> = [];
     const commandsPath = path.join(__dirname, '..', 'commands');
-    const commandFiles = fs.readdirSync(commandsPath).filter(file => file.endsWith('.ts'));
+    const ext = path.extname(__filename);
+    const commandFiles = fs.readdirSync(commandsPath).filter(file => file.endsWith(ext) && !file.endsWith('.d.ts'));
     for (const file of commandFiles) {
         const filePath = path.join(commandsPath, file);
         const fileUrl = pathToFileURL(filePath).href;
